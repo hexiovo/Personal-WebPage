@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = await getCollection('posts');
+---
+
+<BaseLayout title="我的博客" description="博客首页">
+
+  <h1>我的博客</h1>
+
+  {posts.length === 0 ? (
+    <p>暂无文章</p>
+  ) : (
+    <ul>
+      {posts.map((post) => (
+        <li style="margin-bottom: 12px;">
+
+          <a href={`/posts/${post.slug ?? post.id}`}>
+            <strong>{post.data.title}</strong>
+          </a>
+
+          {post.data.description && (
+            <p>{post.data.description}</p>
+          )}
+
+          <small>
+            {post.data.pubDate
+              ? new Date(post.data.pubDate).toLocaleDateString('zh-CN')
+              : 'No date'}
+          </small>
+
+        </li>
+      ))}
+    </ul>
+  )}
+
+</BaseLayout>

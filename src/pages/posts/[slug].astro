@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+
+  return posts.map((post) => ({
+    params: {
+      slug: post.id.replace(/\.(md|mdx)$/, ''),
+    },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+
+// ✔ Astro 原生 Markdown render（关键）
+const { Content } = await render(post);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description ?? ''}
+>
+
+  <article>
+    <h1>{post.data.title}</h1>
+
+    <p>
+      {post.data.pubDate
+        ? new Date(post.data.pubDate).toLocaleDateString('zh-CN')
+        : ''}
+    </p>
+
+    <!-- ✔ Markdown 正确输出 -->
+    <Content />
+
+  </article>
+
+</BaseLayout>

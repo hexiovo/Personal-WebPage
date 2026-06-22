@@ -1,0 +1,71 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = "My Blog", description = "A personal blog built with Astro" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- 基础字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <!-- 图片样式 -->
+    <link rel="stylesheet" href="/src/styles/article.css" />
+  </head>
+
+  <body class="min-h-screen bg-gray-50 text-gray-900 flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b bg-white">
+      <div class="max-w-3xl mx-auto px-4 py-4 flex justify-between">
+        <a href="/" class="font-bold text-lg">My Blog</a>
+
+        <nav class="space-x-4 text-sm">
+          <a href="/">Home</a>
+          <a href="/posts">Posts</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl mx-auto w-full px-4 py-8">
+
+      <!-- 主内容 -->
+      <slot />
+
+      <!-- 你要的灰色半透明块 -->
+      <div class="mt-10 rounded-xl bg-gray-200/50 backdrop-blur-sm border border-gray-200 p-6 w-full">
+        <p class="text-sm text-gray-600">
+          这里可以放一些补充信息，例如：
+          <br />
+          - 最近更新
+          <br />
+          - 标签信息
+          <br />
+          - 作者简介
+        </p>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t bg-white">
+      <div class="max-w-3xl mx-auto px-4 py-6 text-sm text-gray-500">
+        © {new Date().getFullYear()} My Blog. Built with Astro.
+      </div>
+    </footer>
+
+    <!-- ✅ 图片点击放大 JS（关键位置） -->
+    <script type="module" src="/scripts/image-lightbox.js"></script>
+
+  </body>
+</html>
